@@ -1,38 +1,60 @@
-# Flora Farm Co 🌸
+# 🌸 Flora Farm Co
 
-A flower-farm e-commerce web application built with Java and Spring Boot. The project provides a storefront for browsing products, customer accounts, shopping-cart and checkout flows, and a farmer-facing product dashboard.
+<p align="center">
+  <strong>A Flower Farm E-Commerce Platform</strong><br/>
+  Discover beautiful blooms, explore curated bouquets, and manage flower products through a dedicated farmer workspace.
+</p>
 
-## Technology Stack
+<p align="center">
+  <img alt="Java" src="https://img.shields.io/badge/Java-17-orange?logo=openjdk&logoColor=white"/>
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-4.0.10-6DB33F?logo=springboot&logoColor=white"/>
+  <img alt="MySQL" src="https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white"/>
+  <img alt="Views" src="https://img.shields.io/badge/View-JSP%20%7C%20JSTL-blue"/>
+  <img alt="Build" src="https://img.shields.io/badge/Build-Maven-C71A36?logo=apachemaven&logoColor=white"/>
+</p>
 
-- **Backend:** Java 17, Spring Boot 4.0.10, Spring MVC
-- **Persistence:** Spring Data JPA, MySQL
-- **View layer:** JSP, Jakarta JSTL
-- **Build:** Maven
-- **Web assets:** HTML, CSS, JavaScript
+---
 
-## Features
+## 🌷 About the Project
 
-- Home page and product shop
-- User registration and login
-- Shopping cart
-- Checkout and order confirmation
-- Farmer dashboard
-- Farmer product form for product management
+**Flora Farm Co** is a Java-based web application for a flower farm business. It brings together a customer-facing flower shop and a farmer workspace for managing products, with shopping-cart and order workflows.
 
-## Project Structure
+> Screenshots will be added here once the application is running and the UI captures are ready.
+
+## ✨ Key Features
+
+| Area | What it includes |
+|---|---|
+| 🏡 Storefront | Home page and flower shop catalogue |
+| 👤 Accounts | Customer registration and login |
+| 🛒 Shopping | Cart and cart-item management |
+| 📦 Orders | Checkout and order confirmation |
+| 🌱 Farmer workspace | Farmer dashboard and product form |
+| 🗃️ Data layer | JPA entities and repositories backed by MySQL |
+
+## 🧰 Tech Stack
+
+- **Language:** Java 17
+- **Framework:** Spring Boot, Spring MVC
+- **Persistence:** Spring Data JPA, Hibernate
+- **Database:** MySQL
+- **Frontend:** JSP, HTML, CSS, JavaScript, Bootstrap
+- **Build tool:** Maven
+
+## 🗂️ Project Structure
 
 ```text
 flora-farm-co/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/florafarm/
-│   │   │   ├── controller/    # Web controllers
-│   │   │   ├── entity/        # JPA entities
-│   │   │   ├── repository/    # Data repositories
-│   │   │   └── service/       # Application services
+│   │   │   ├── controller/       # Authentication, shop, cart, checkout, farmer
+│   │   │   ├── entity/           # User, Product, Cart, Order
+│   │   │   ├── repository/       # Spring Data repositories
+│   │   │   └── service/          # Business logic
 │   │   ├── resources/
-│   │   └── webapp/
-│   │       └── WEB-INF/views/ # JSP pages
+│   │   │   └── application.properties
+│   │   └── webapp/WEB-INF/views/ # JSP pages and web assets
 │   └── test/
 ├── .mvn/
 ├── mvnw
@@ -40,65 +62,73 @@ flora-farm-co/
 └── pom.xml
 ```
 
-## Prerequisites
+## 🚀 Run Locally
 
-- JDK 17
-- MySQL
-- Git (optional)
-- An IDE such as Spring Tool Suite / Eclipse, or Maven
+### 1. Prerequisites
 
-## Configuration
+Make sure you have:
 
-The application connects to a MySQL database named `flower_farm`. Configure the database credentials using environment variables:
+- JDK 17 installed
+- MySQL Server running
+- An IDE such as Spring Tool Suite / Eclipse, or a terminal
 
-- `DB_USERNAME` — MySQL username (defaults to `root` in the current configuration)
-- `DB_PASSWORD` — MySQL password
+### 2. Clone the repository
 
-Create the `flower_farm` database before starting the application. The repository does not currently include a database dump or SQL initialization script, so make sure the required tables/schema are available in your local database.
+```bash
+git clone https://github.com/kasinadhan-in/flora-farm-co.git
+cd flora-farm-co
+```
 
-## Run Locally
+### 3. Create the database
 
-1. Clone the repository:
+Create the database in MySQL:
 
-   ```bash
-   git clone https://github.com/kasinadhan-in/flora-farm-co.git
-   cd flora-farm-co
-   ```
+```sql
+CREATE DATABASE flower_farm;
+```
 
-2. Set the database environment variables.
+The repository currently does not include a database dump. If your project was previously set up with an SQL export, import that schema/data into `flower_farm` before starting the application. Otherwise, ensure the required tables are created for the application.
 
-   **Windows PowerShell:**
-   ```powershell
-   $env:DB_USERNAME="root"
-   $env:DB_PASSWORD="your_mysql_password"
-   ```
+### 4. Configure database credentials
 
-   **macOS / Linux:**
-   ```bash
-   export DB_USERNAME=root
-   export DB_PASSWORD=your_mysql_password
-   ```
+The application reads its database settings from `src/main/resources/application.properties`. Set the following environment variables before running:
 
-3. Run the application:
+**Windows PowerShell**
+```powershell
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD="your_mysql_password"
+```
 
-   **Windows:**
-   ```powershell
-   .\\mvnw.cmd spring-boot:run
-   ```
+**macOS / Linux**
+```bash
+export DB_USERNAME=root
+export DB_PASSWORD=your_mysql_password
+```
 
-   **macOS / Linux:**
-   ```bash
-   ./mvnw spring-boot:run
-   ```
+### 5. Start the application
 
-4. Open the local URL shown in the application startup logs (Spring Boot's default is `http://localhost:8080`).
+**Windows**
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-## Notes
+**macOS / Linux**
+```bash
+./mvnw spring-boot:run
+```
 
-- Keep database passwords out of source control.
-- This project is packaged as a WAR application.
-- Database setup is a separate prerequisite because no SQL dump is included in this repository.
+Once Spring Boot starts successfully, open:
+
+[`http://localhost:8080`](http://localhost:8080)
+
+## 🧩 Notes
+
+- Keep your database password private; do not commit local credentials.
+- The project is configured as a WAR application and includes a Spring Boot servlet initializer.
+- Database setup is required before the application can run correctly.
 
 ---
 
-**Flora Farm Co** — Flower Farm E-Commerce Platform.
+<p align="center">
+  Made with 🌸 for flower lovers
+</p>
